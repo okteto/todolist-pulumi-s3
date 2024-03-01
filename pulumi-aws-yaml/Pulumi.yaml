@@ -1,0 +1,13 @@
+name: pulumi-aws-yaml
+runtime: yaml
+description: A minimal AWS Pulumi YAML program
+config:
+  bucketName: temp # This value must be set in the Pulumi configuration
+resources:
+  todos_bucket:
+    type: aws:s3:Bucket
+    properties:
+      bucket: ${bucketName} # Referencing the bucketName from the config
+      forceDestroy: true # Ensuring the bucket can be destroyed without error
+outputs:
+  bucketNameOutput: ${todos_bucket.id} # Exporting the bucket ID

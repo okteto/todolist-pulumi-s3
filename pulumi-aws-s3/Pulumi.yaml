@@ -1,3 +1,0 @@
-name: pulumi-aws-s3
-runtime: nodejs
-description: A minimal AWS TypeScript Pulumi program

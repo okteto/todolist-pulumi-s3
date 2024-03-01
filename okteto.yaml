@@ -9,11 +9,10 @@ deploy:
   - name: Create the AWS S3 Bucket
     command: |
       set -e
-      cd pulumi-aws-s3
+      cd pulumi-aws-yaml
       resourceName="${OKTETO_NAMESPACE}-todolist-pulumi"
       
       pulumi stack init "${OKTETO_NAMESPACE}"
-      yarn install
       pulumi config set bucketName $resourceName
       pulumi up --yes
 
@@ -46,7 +45,7 @@ destroy:
   - name: Delete the AWS infrastructure
     command: |
       set -e
-      cd pulumi-aws-s3
+      cd pulumi-aws-yaml
       pulumi stack select "${OKTETO_NAMESPACE}"
       pulumi destroy --yes
       pulumi stack rm "${OKTETO_NAMESPACE}" --yes
