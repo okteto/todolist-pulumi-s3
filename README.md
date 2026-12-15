@@ -4,7 +4,7 @@ A todo list application showing how you can provision external resources (like a
 
 ## Steps to Run it
 
-1. Create the following [Okteto secrets](https://www.okteto.com/docs/cloud/secrets/) with your AWS account values.
+1. Create the following [Okteto secrets](https://www.okteto.com/docs/application-environments/okteto-variables/) with your AWS account values.
 ```
 AWS_ACCESS_KEY_ID
 AWS_REGION
